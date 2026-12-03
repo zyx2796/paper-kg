@@ -1,0 +1,24 @@
+# Runtime dependencies for the literature knowledge graph skill.
+#
+# Core pipeline (prepare_case -> heuristic_extract -> build_graph -> query_graph
+# -> export_graph -> finalize -> add_paper -> verify_evidence) runs on the
+# Python 3.9+ standard library only.
+
+python:
+  version: ">=3.9"
+  packages_required: []          # stdlib only
+
+packages_optional:
+  pypdf:            # PDF text extraction fallback (pip install pypdf). pdftotext
+                    # (poppler-utils) is the preferred backend when available.
+  matplotlib:       # only needed for render_png.py (graph.png preview);
+                    # render_svg.py has zero dependencies
+
+binaries_optional:
+  pdftotext:        # poppler-utils; preferred PDF backend
+  tesseract:        # not used; scanned pages are reported in uncertainty
+
+environment_resources:
+  schema: schema/graph.schema.json          # node/edge type definitions
+  templates: templates/annotations.template.json   # LLM extraction format
+  queries: provided per-case via /input/case.json or a queries JSON file
