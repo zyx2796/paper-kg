@@ -141,3 +141,6 @@ established. State material absence, undetermined information, truncation, and r
 3. `status="complete"` only when the task is fully covered, queries ran with evidence, and the
    final validation block has no blocking issue; otherwise `partial` with explicit limits.
 4. The submitted package contains no prepared answers; runtime artifacts are generated afresh.
+
+## 参考文档
+- 实测基准与验证证据（evidence_coverage、查询消融、反编造探针）：`references/benchmark_results.md`
